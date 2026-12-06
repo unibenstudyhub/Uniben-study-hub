@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c36">
+<title>UNIBEN Study Hub</title>
+<style>
+:root{
+  --navy:#101c36;
+  --blue:#315efb;
+  --bg:#f4f6fb;
+  --text:#18233b;
+  --muted:#78839a;
+  --white:#fff;
+  --green:#16a36a;
+  --border:#e8ebf2;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#101c36,#203d76)}
+.auth-card{background:white;width:100%;max-width:430px;padding:30px;border-radius:24px;box-shadow:0 20px 70px #0003}
+.logo{font-size:25px;font-weight:900;color:var(--navy);letter-spacing:-1px}
+.logo span{color:var(--blue)}
+.tagline{color:var(--muted);font-size:13px;margin:8px 0 25px}
+.tabs{display:flex;background:#f1f3f8;padding:5px;border-radius:12px;margin-bottom:22px}
+.tabs button{flex:1;padding:12px;border-radius:9px;background:transparent;color:var(--muted);font-weight:700}
+.tabs button.active{background:white;color:var(--blue);box-shadow:0 2px 8px #0001}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input,.field select{width:100%;padding:14px;border:1px solid var(--border);border-radius:11px;background:#fff;outline:none}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.primary{width:100%;padding:15px;border-radius:12px;background:var(--blue);color:white;font-weight:800;margin-top:10px}
+.auth-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:17px}
+.app{max-width:1100px;margin:auto;min-height:100vh;padding-bottom:90px}
+.topbar{background:white;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.topbar .logo{font-size:20px}
+.avatar{width:39px;height:39px;background:#e8edff;color:var(--blue);display:grid;place-items:center;border-radius:50%;font-weight:900}
+.content{padding:22px 18px}
+.greeting{font-size:25px;font-weight:900;letter-spacing:-1px}
+.muted{color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(120deg,#142447,#315efb);padding:24px;border-radius:20px;color:white;margin:20px 0}
+.hero h2{margin:0 0 9px;font-size:22px}
+.hero p{font-size:13px;line-height:1.6;color:#dce5ff}
+.hero button{background:white;color:var(--blue);padding:11px 15px;border-radius:10px;font-weight:800}
+.section-title{font-size:17px;font-weight:900;margin:25px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat,.card{background:white;border:1px solid var(--border);border-radius:16px;padding:17px}
+.stat strong{display:block;font-size:23px;margin:8px 0}
+.stat small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature{background:white;border:1px solid var(--border);border-radius:16px;padding:17px;text-align:left;min-height:112px;color:var(--text)}
+.feature .icon{font-size:25px}
+.feature strong{display:block;margin:10px 0 5px}
+.feature small{color:var(--muted);line-height:1.4}
+.page{display:none}
+.page.active{display:block}
+.back{background:#e9edff;color:var(--blue);padding:10px 13px;border-radius:10px;font-weight:700;margin-bottom:15px}
+.item{background:white;padding:16px;border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
+.item h3{font-size:15px;margin:0 0 7px}
+.item p{font-size:12px;color:var(--muted);line-height:1.5}
+.pill{display:inline-block;background:#edf1ff;color:var(--blue);font-size:10px;padding:6px 9px;border-radius:20px;font-weight:800}
+.action{background:var(--blue);color:white;padding:11px 14px;border-radius:10px;font-weight:700}
+.secondary{background:#edf1ff;color:var(--blue);padding:11px 14px;border-radius:10px;font-weight:700}
+.question{background:white;padding:18px;border-radius:15px;margin:12px 0}
+.option{display:block;padding:13px;border:1px solid var(--border);border-radius:10px;margin:9px 0;width:100%;text-align:left;background:white}
+.option.selected{border-color:var(--blue);background:#edf1ff}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);display:flex;justify-content:center;z-index:8}
+.bottom-inner{width:100%;max-width:650px;display:flex;justify-content:space-around;padding:10px 3px}
+.navbtn{background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px}
+.navbtn span{font-size:20px}
+.navbtn.active{color:var(--blue);font-weight:900}
+.progress{height:9px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--blue);width:0}
+.notice{background:#fff7e6;color:#8b6414;padding:13px;border-radius:12px;font-size:12px;line-height:1.5;margin:14px 0}
+.result{background:#e9f8f0;padding:15px;border-radius:12px;color:#176b48}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,1fr)}.content{padding:30px}.auth-card{padding:38px}}
+</style>
+</head>
+<body>
+
+<!-- REGISTRATION / LOGIN -->
+<section class="auth-wrap" id="authScreen">
+  <div class="auth-card">
+    <div class="logo">UNIBEN <span>STUDY HUB</span></div>
+    <p class="tagline">Your semester, simplified. 🎓</p>
+    <div class="tabs">
+      <button id="registerTab" class="active" onclick="showAuth('register')">Register</button>
+      <button id="loginTab" onclick="showAuth('login')">Login</button>
+    </div>
+
+    <form id="registerForm">
+      <div class="field"><label>What should we call you?</label><input id="preferredName" placeholder="Your preferred name" required></div>
+      <div class="field"><label>Full name</label><input id="fullName" placeholder="Enter your full name" required></div>
+      <div class="field"><label>Email address</label><input id="regEmail" type="email" placeholder="you@example.com" required></div>
+      <div class="field"><label>Password</label><input id="regPassword" type="password" minlength="6" placeholder="At least 6 characters" required></div>
+      <div class="field"><label>Faculty</label><select id="faculty" required><option value="">Select faculty</option><option>Management Sciences</option><option>Social Sciences</option><option>Physical Sciences</option><option>Life Sciences</option><option>Engineering</option><option>Arts</option><option>Education</option><option>Law</option><option>Other</option></select></div>
+      <div class="field"><label>Department</label><input id="department" placeholder="e.g. Accounting or Taxation" required></div>
+      <div class="field"><label>Current level</label><select id="level" required><option value="">Select level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option><option>600 Level</option></select></div>
+      <button class="primary" type="submit">Create my account →</button>
+    </form>
+
+    <form id="loginForm" class="hidden">
+      <div class="field"><label>Email address</label><input id="loginEmail" type="email" required></div>
+      <div class="field"><label>Password</label><input id="loginPassword" type="password" required></div>
+      <button class="primary" type="submit">Login →</button>
+    </form>
+    <p class="auth-note">Demo version: your account details are stored only in this browser. This is not secure production authentication. Real student accounts require Supabase Auth.</p>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+<div class="app hidden" id="mainApp">
+  <header class="topbar">
+    <div class="logo">UNIBEN <span>STUDY HUB</span></div>
+    <div class="avatar" id="avatar">S</div>
+  </header>
+
+  <main class="content">
+    <section class="page active" id="dashboardPage">
+      <div class="greeting" id="greeting">Good morning 👋</div>
+      <p class="muted" id="studentMeta">Your academic journey starts here.</p>
+
+      <div class="hero">
+        <h2>Your semester, simplified. 🎓</h2>
+        <p>Study smarter, practise questions, monitor your progress and stay ready for your exams.</p>
+        <button onclick="navigate('libraryPage')">Explore library →</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><small>🔥 Study streak</small><strong id="streakCount">0 days</strong><small>Keep showing up</small></div>
+        <div class="stat"><small>📝 Tests completed</small><strong id="testCount">0</strong><small>Practice sessions</small></div>
+        <div class="stat"><small>🎯 Average score</small><strong id="averageScore">—</strong><small>Your practice average</small></div>
+        <div class="stat"><small>📚 Study materials</small><strong>2</strong><small>Sample resources</small></div>
+      </div>
+
+      <div class="section-title">Your study space</div>
+      <div class="grid">
+        <button class="feature" onclick="navigate('libraryPage')"><div class="icon">📚</div><strong>Academic Library</strong><small>Past questions and study materials</small></button>
+        <button class="feature" onclick="navigate('practicePage')"><div class="icon">📝</div><strong>Test Yourself</strong><small>Practise and check your answers</small></button>
+        <button class="feature" onclick="navigate('progressPage')"><div class="icon">📊</div><strong>My Progress</strong><small>Track your learning journey</small></button>
+        <button class="feature" onclick="navigate('cgpaPage')"><div class="icon">🎓</div><strong>CGPA Tracker</strong><small>Calculate your GPA and CGPA</small></button>
+        <button class="feature" onclick="navigate('referralPage')"><div class="icon">🎁</div><strong>Refer a Friend</strong><small>Share access with friends</small></button>
+        <button class="feature" onclick="navigate('profilePage')"><div class="icon">👤</div><strong>My Profile</strong><small>Manage your student details</small></button>
+      </div>
+    </section>
+
+    <section class="page" id="libraryPage">
+      <button class="back" onclick="navigate('dashboardPage')">← Dashboard</button>
+      <h2>Academic Library 📚</h2>
+      <p class="muted">Resources currently available in this demo.</p>
+      <div class="notice">Pilot library: sample resources for Accounting and Taxation 100 Level. These are demonstration entries, not verified official UNIBEN course materials.</div>
+      <div class="item">
+        <span class="pill">SAMPLE RESOURCE</span>
+        <h3>Introduction to Accounting</h3>
+        <p>Sample learning notes and introductory accounting concepts.</p>
+        <button class="action" onclick="openMaterial('Introduction to Accounting','Accounting involves identifying, recording, classifying and communicating financial information. It helps users make informed economic decisions. This is sample content, not an official course handout.')">Preview material</button>
+      </div>
+      <div class="item">
+        <span class="pill">SAMPLE RESOURCE</span>
+        <h3>Introduction to Taxation</h3>
+        <p>Sample learning notes on taxation and public revenue.</p>
+        <button class="action" onclick="openMaterial('Introduction to Taxation','Taxation is the compulsory financial charge imposed by a government on individuals and organisations to raise revenue and support public services. This is sample content, not an official course handout.')">Preview material</button>
+      </div>
+      <div class="item">
+        <span class="pill">COMING SOON</span>
+        <h3>Other departments and levels</h3>
+        <p>More course libraries will appear as verified resources become available.</p>
+      </div>
+      <div id="materialView" class="item hidden"></div>
+    </section>
+
+    <section class="page" id="practicePage">
+      <button class="back" onclick="navigate('dashboardPage')">← Dashboard</button>
+      <h2>Test Yourself 📝</h2>
+      <p class="muted">Try this short sample quiz.</p>
+      <div id="quizArea"></div>
+      <button class="action" id="submitQuiz" onclick="submitQuiz()">Submit answers</button>
+      <div id="quizResult"></div>
+    </section>
+
+    <section class="page" id="progressPage">
+      <button class="back" onclick="navigate('dashboardPage')">← Dashboard</button>
+      <h2>My Progress 📊</h2>
+      <div class="stat"><small>Tests completed</small><strong id="progressTests">0</strong></div>
+      <div class="stat" style="margin-top:12px"><small>Average practice score</small><strong id="progressAverage">—</strong><div class="progress"><div id="scoreBar"></div></div></div>
+      <div class="item"><h3>Learning reminder</h3><p>Consistency matters more than one perfect study session. Keep practising and revisit topics you find difficult.</p></div>
+    </section>
+
+    <section class="page" id="cgpaPage">
+      <button class="back" onclick="navigate('dashboardPage')">← Dashboard</button>
+      <h2>CGPA Tracker 🎓</h2>
+      <p class="muted">Enter your course grades and credit units.</p>
+      <div class="notice">Demo calculator uses a 5-point scale (A=5, B=4, C=3, D=2, E=1, F=0). Confirm the grading rules that apply to your programme before relying on the result.</div>
+      <div id="courseRows"></div>
+      <button class="secondary" onclick="addCourse()">+ Add course</button>
+      <button class="action" onclick="calculateGPA()">Calculate GPA</button>
+      <div id="gpaResult" class="item hidden"></div>
+    </section>
+
+    <section class="page" id="referralPage">
+      <button class="back" onclick="navigate('dashboardPage')">← Dashboard</button>
+      <h2>Refer a Friend 🎁</h2>
+      <div class="hero">
+        <h2>Learn together.</h2>
+        <p>Our planned referral programme will give eligible new students 7 days of premium access through a valid invitation.</p>
+      </div>
+      <div class="item"><h3>Referral programme coming soon</h3><p>Referral links and automatic trial activation are not connected in this demo. They will require server-side verification before launch.</p></div>
+    </section>
+
+    <section class="page" id="profilePage">
+      <button class="back" onclick="navigate('dashboardPage')">← Dashboard</button>
+      <h2>My Profile 👤</h2>
+      <div class="item">
+        <div class="field"><label>Preferred name</label><input id="editPreferred"></div>
+        <div class="field"><label>Full name</label><input id="editFull"></div>
+        <div class="field"><label>Email</label><input id="editEmail" disabled></div>
+        <div class="field"><label>Faculty</label><input id="editFaculty"></div>
+        <div class="field"><label>Department</label><input id="editDepartment"></div>
+        <div class="field"><label>Level</label><input id="editLevel"></div>
+        <button class="action" onclick="saveProfile()">Save changes</button>
+      </div>
+      <button class="secondary" onclick="logout()">Log out</button>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom hidden" id="bottomNav">
+  <div class="bottom-inner">
+    <button class="navbtn active" data-page="dashboardPage" onclick="navigate('dashboardPage')"><span>🏠</span>Home</button>
+    <button class="navbtn" data-page="libraryPage" onclick="navigate('libraryPage')"><span>📚</span>Library</button>
+    <button class="navbtn" data-page="practicePage" onclick="navigate('practicePage')"><span>📝</span>Practice</button>
+    <button class="navbtn" data-page="progressPage" onclick="navigate('progressPage')"><span>📊</span>Progress</button>
+    <button class="navbtn" data-page="profilePage" onclick="navigate('profilePage')"><span>👤</span>Profile</button>
+  </div>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+let currentUser = null;
+
+function getUsers(){
+  try{return JSON.parse(localStorage.getItem('ush_users') || '{}')}
+  catch{return {}}
+}
+function saveUsers(users){localStorage.setItem('ush_users',JSON.stringify(users))}
+function showAuth(mode){
+  $('registerForm').classList.toggle('hidden',mode!=='register');
+  $('loginForm').classList.toggle('hidden',mode!=='login');
+  $('registerTab').classList.toggle('active',mode==='register');
+  $('loginTab').classList.toggle('active',mode==='login');
+}
+$('registerForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=$('regEmail').value.trim().toLowerCase();
+  const users=getUsers();
+  if(users[email]){alert('An account with this email already exists. Please log in.');return}
+  const user={
+    preferred:$('preferredName').value.trim(),
+    full:$('fullName').value.trim(),
+    email,
+    password:$('regPassword').value,
+    faculty:$('faculty').value,
+    department:$('department').value.trim(),
+    level:$('level').value,
+    tests:0,scores:[],streak:1,lastStudy:new Date().toDateString()
+  };
+  users[email]=user;
+  saveUsers(users);
+  enterApp(email);
+});
+$('loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=$('loginEmail').value.trim().toLowerCase();
+  const user=getUsers()[email];
+  if(!user || user.password!==$('loginPassword').value){alert('Incorrect email or password.');return}
+  enterApp(email);
+});
+function enterApp(email){
+  currentUser=email;
+  const users=getUsers();
+  const user=users[email];
+  const today=new Date().toDateString();
+  if(user.lastStudy!==today){
+    const yesterday=new Date(Date.now()-86400000).toDateString();
+    user.streak=user.lastStudy===yesterday?(user.streak||0)+1:1;
+    user.lastStudy=today;
+    saveUsers(users);
+  }
+  $('authScreen').classList.add('hidden');
+  $('mainApp').classList.remove('hidden');
+  $('bottomNav').classList.remove('hidden');
+  updateUI();
+  navigate('dashboardPage');
+}
+function updateUI(){
+  const u=getUsers()[currentUser];
+  if(!u)return;
+  $('greeting').textContent=`Good morning, ${u.preferred} 👋`;
+  $('studentMeta').textContent=`${u.department} · ${u.level} · UNIBEN`;
+  $('avatar').textContent=(u.preferred||'S').charAt(0).toUpperCase();
+  $('streakCount').textContent=(u.streak||0)+' days';
+  $('testCount').textContent=u.tests||0;
+  const avg=u.scores.length?Math.round(u.scores.reduce((a,b)=>a+b,0)/u.scores.length):null;
+  $('averageScore').textContent=avg===null?'—':avg+'%';
+  $('progressTests').textContent=u.tests||0;
+  $('progressAverage').textContent=avg===null?'No tests yet':avg+'%';
+  $('scoreBar').style.width=(avg||0)+'%';
+  $('editPreferred').value=u.preferred||'';
+  $('editFull').value=u.full||'';
+  $('editEmail').value=u.email;
+  $('editFaculty').value=u.faculty||'';
+  $('editDepartment').value=u.department||'';
+  $('editLevel').value=u.level||'';
+}
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $(page).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  window.scrollTo(0,0);
+}
+function saveProfile(){
+  const users=getUsers(),u=users[currentUser];
+  u.preferred=$('editPreferred').value.trim();
+  u.full=$('editFull').value.trim();
+  u.faculty=$('editFaculty').value.trim();
+  u.department=$('editDepartment').value.trim();
+  u.level=$('editLevel').value.trim();
+  saveUsers(users);updateUI();alert('Profile updated!');
+}
+function logout(){
+  currentUser=null;
+  $('mainApp').classList.add('hidden');
+  $('bottomNav').classList.add('hidden');
+  $('authScreen').classList.remove('hidden');
+  showAuth('login');
+}
+function openMaterial(title,body){
+  const box=$('materialView');
+  box.classList.remove('hidden');
+  box.innerHTML=`<h3>${title}</h3><p>${body}</p><button class="secondary" onclick="this.parentElement.classList.add('hidden')">Close</button>`;
+  box.scrollIntoView({behavior:'smooth'});
+}
+const questions=[
+ {q:'What is the main purpose of accounting?',o:['To record and communicate financial information','To manufacture products','To collect taxes only','To advertise a business'],a:0},
+ {q:'Which of these is commonly treated as an asset?',o:['Rent expense','Cash','Electricity bill','Sales discount'],a:1},
+ {q:'Why do governments impose taxes?',o:['To raise public revenue','To stop all businesses','To replace money','To eliminate trade'],a:0}
+];
+function renderQuiz(){
+  $('quizArea').innerHTML=questions.map((q,i)=>`
+    <div class="question"><strong>${i+1}. ${q.q}</strong>
+    ${q.o.map((o,j)=>`<button class="option" data-q="${i}" data-a="${j}" onclick="chooseAnswer(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+    </div>`).join('');
+}
+let answers={};
+function chooseAnswer(q,a){
+  answers[q]=a;
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(b=>b.classList.toggle('selected',Number(b.dataset.a)===a));
+}
+function submitQuiz(){
+  if(Object.keys(answers).length!==questions.length){alert('Please answer every question first.');return}
+  const score=questions.reduce((s,q,i)=>s+(answers[i]===q.a?1:0),0);
+  const percent=Math.round(score/questions.length*100);
+  const users=getUsers(),u=users[currentUser];
+  u.tests=(u.tests||0)+1;u.scores.push(percent);saveUsers(users);updateUI();
+  $('quizResult').innerHTML=`<div class="result"><strong>Your score: ${score}/${questions.length} (${percent}%)</strong><p>${percent>=70?'Great work! Keep it up.':'Good attempt. Review the topics and try again.'}</p></div>`;
+  $('submitQuiz').textContent='Retake test';
+  $('submitQuiz').onclick=()=>{
+    answers={};$('quizResult').innerHTML='';$('submitQuiz').textContent='Submit answers';$('submitQuiz').onclick=submitQuiz;renderQuiz();
+  };
+}
+let courseNumber=0;
+function addCourse(){
+  courseNumber++;
+  const row=document.createElement('div');
+  row.className='item';
+  row.innerHTML=`<div class="field"><label>Course name/code</label><input class="courseName" placeholder="e.g. ACC 101"></div>
+  <div class="field"><label>Credit units</label><input class="units" type="number" min="1" max="10" value="3"></div>
+  <div class="field"><label>Grade</label><select class="grade"><option value="5">A</option><option value="4">B</option><option value="3">C</option><option value="2">D</option><option value="1">E</option><option value="0">F</option></select></div>
+  <button class="secondary" onclick="this.parentElement.remove()">Remove course</button>`;
+  $('courseRows').appendChild(row);
+}
+function calculateGPA(){
+  const rows=[...$('courseRows').children];
+  if(!rows.length){alert('Add at least one course.');return}
+  let totalPoints=0,totalUnits=0;
+  for(const row of rows){
+    const units=Number(row.querySelector('.units').value);
+    const grade=Number(row.querySelector('.grade').value);
+    if(!units||units<1){alert('Enter valid credit units for every course.');return}
+    totalPoints+=units*grade;totalUnits+=units;
+  }
+  const gpa=(totalPoints/totalUnits).toFixed(2);
+  $('gpaResult').classList.remove('hidden');
+  $('gpaResult').innerHTML=`<h3>Your estimated GPA</h3><strong style="font-size:30px">${gpa}</strong><p>${totalUnits} total credit units · 5-point demo scale</p>`;
+}
+addCourse();renderQuiz();
+
+const savedSession=localStorage.getItem('ush_session');
+if(savedSession && getUsers()[savedSession])enterApp(savedSession);
+</script>
+</body>
+</html>
